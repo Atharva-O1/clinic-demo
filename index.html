@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Summit's Dental Clinic | Pain-Free Dentistry in Nagpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables & Reset */
+        :root {
+            --blue-primary: #0284C7; --blue-dark: #0369A1; --blue-light: #E0F2FE;
+            --text-main: #1E293B; --text-muted: #64748B;
+            --bg-white: #FFFFFF; --bg-gray: #F8FAFC; --bg-dark: #0F172A;
+            --success: #10B981; --warning: #F59E0B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { color: var(--text-main); background: var(--bg-white); line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        /* Layout Utilities */
+        .container { max-width: 1150px; margin: 0 auto; padding: 0 1.5rem; }
+        .section { padding: 5rem 0; }
+        .text-center { text-align: center; }
+        .grid { display: grid; gap: 2rem; }
+        
+        /* Typography */
+        h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main); }
+        h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem; color: var(--text-main); }
+        .text-blue { color: var(--blue-primary); }
+        p { color: var(--text-muted); }
+        
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; background: var(--blue-primary); color: #fff; font-weight: 600; text-decoration: none; border-radius: 8px; border: 2px solid var(--blue-primary); cursor: pointer; transition: 0.3s; width: 100%; max-width: 250px; }
+        .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(2, 132, 199, 0.3); }
+        .btn-outline { background: transparent; color: var(--blue-primary); }
+        .btn-outline:hover { background: var(--blue-light); }
+        .btn-green { background: var(--success); border-color: var(--success); }
+        .btn-green:hover { background: #059669; border-color: #059669; }
+
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.3rem; font-weight: 800; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; line-height: 1.2; }
+        
+        /* Hero Section */
+        #hero { padding-top: 120px; padding-bottom: 5rem; background: linear-gradient(rgba(248, 250, 252, 0.9), rgba(248, 250, 252, 0.9)), url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1470&auto=format&fit=crop') center/cover; min-height: 90vh; display: flex; align-items: center; }
+        .hero-content { max-width: 650px; }
+        .trust-badges { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+        .badge { display: flex; align-items: center; gap: 8px; background: var(--bg-white); padding: 10px 16px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; color: var(--text-main); box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid var(--blue-light); }
+        
+        /* Cards & UI Elements */
+        .card { background: var(--bg-white); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid #E2E8F0; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--blue-primary); box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1); }
+        .card-icon { font-size: 2.5rem; color: var(--blue-primary); margin-bottom: 1rem; display: inline-block; background: var(--blue-light); padding: 15px; border-radius: 12px; }
+        
+        /* Offer Banner */
+        .offer-banner { background: var(--blue-primary); padding: 3rem 1.5rem; border-radius: 12px; text-align: center; color: white; box-shadow: 0 10px 30px rgba(2, 132, 199, 0.3); }
+        .offer-banner h2 { color: white; margin-bottom: 0.5rem; }
+        .offer-banner .btn { background: white; color: var(--blue-primary); border-color: white; }
+        
+        /* Form & Contact */
+        .form-control { width: 100%; padding: 14px; margin-bottom: 1rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 1rem; background: var(--bg-white); }
+        .form-control:focus { outline: none; border-color: var(--blue-primary); box-shadow: 0 0 0 3px var(--blue-light); }
+        .map-wrapper iframe { width: 100%; height: 350px; border: none; border-radius: 12px; }
+
+        /* Doctor Section */
+        .doc-profile { display: flex; align-items: center; gap: 2rem; background: var(--bg-gray); padding: 2rem; border-radius: 12px; }
+        .doc-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--bg-white); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        /* Floating Elements */
+        .float-wa { position: fixed; bottom: 80px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999; transition: 0.3s; text-decoration: none; }
+        .float-wa:hover { transform: scale(1.1); }
+        .mobile-bar { display: none; position: fixed; bottom: 0; width: 100%; background: var(--bg-white); padding: 10px; border-top: 1px solid #E2E8F0; z-index: 1000; gap: 10px; box-shadow: 0 -4px 10px rgba(0,0,0,0.05); }
+        .mobile-bar .btn { max-width: 100%; flex: 1; padding: 12px; font-size: 0.95rem; margin: 0; }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsiveness */
+        @media(min-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; align-items: center; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .hero-btns { display: flex; gap: 1rem; }
+            .hero-btns .btn { margin-bottom: 0; }
+            .float-wa { bottom: 30px; right: 30px; }
+            .nav-btn-hide { display: inline-flex; }
+        }
+        @media(max-width: 767px) {
+            body { padding-bottom: 70px; }
+            .mobile-bar { display: flex; }
+            .hero-btns .btn { margin-bottom: 10px; max-width: 100%; }
+            .doc-profile { flex-direction: column; text-align: center; }
+            .nav-btn-hide { display: none; }
+            .logo { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-tooth text-blue" style="font-size: 1.8rem;"></i>
+                <div>Dr. Summit's<br><span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Family Dental Clinic</span></div>
+            </a>
+            <a href="#booking" class="btn nav-btn-hide" style="max-width: 180px; padding: 10px 20px;">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container reveal">
+            <div class="hero-content">
+                <h1>Pain-Free Dental Care in <span class="text-blue">Nagpur</span></h1>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--text-main);">Trusted family dental care with advanced technology and gentle, compassionate treatment. Book your visit today.</p>
+                <div class="hero-btns">
+                    <a href="#booking" class="btn">Book Appointment</a>
+                    <a href="tel:+919876543210" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call Now</a>
+                </div>
+                <div class="trust-badges">
+                    <div class="badge"><i class="fa-solid fa-star text-warning"></i> 500+ Happy Patients</div>
+                    <div class="badge"><i class="fa-solid fa-clock text-blue"></i> Same-Day Appointments</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain to Solution -->
+    <section class="section bg-gray">
+        <div class="container reveal">
+            <div class="grid grid-2">
+                <div>
+                    <h2>Ignoring Dental Problems <span class="text-blue">Makes Them Worse</span></h2>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Tooth pain, sensitivity, or fear of painful treatments shouldn't stop you from having a healthy smile.</p>
+                    <ul style="list-style: none; display: grid; gap: 15px;">
+                        <li style="display: flex; gap: 10px;"><i class="fa-solid fa-circle-xmark" style="color: #EF4444; margin-top: 5px;"></i> <p><strong>Tooth Pain & Sensitivity:</strong> Affects your daily meals and sleep.</p></li>
+                        <li style="display: flex; gap: 10px;"><i class="fa-solid fa-circle-xmark" style="color: #EF4444; margin-top: 5px;"></i> <p><strong>Fear of Dentists:</strong> Keeps you away until the problem is severe.</p></li>
+                        <li style="display: flex; gap: 10px;"><i class="fa-solid fa-circle-xmark" style="color: #EF4444; margin-top: 5px;"></i> <p><strong>Yellow or Damaged Teeth:</strong> Lowers your confidence to smile.</p></li>
+                    </ul>
+                </div>
+                <div class="card" style="background: var(--blue-primary); color: white; border: none;">
+                    <h3 style="color: white; margin-bottom: 1.5rem; font-size: 1.5rem;">The Solution: Gentle & Modern Care</h3>
+                    <ul style="list-style: none; display: grid; gap: 15px;">
+                        <li style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-check-circle" style="color: #34D399; font-size: 1.2rem;"></i> <span style="font-weight: 600;">100% Pain-Free Procedures</span></li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-check-circle" style="color: #34D399; font-size: 1.2rem;"></i> <span style="font-weight: 600;">Highly Experienced Dentist</span></li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-check-circle" style="color: #34D399; font-size: 1.2rem;"></i> <span style="font-weight: 600;">State-of-the-art Equipment</span></li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-check-circle" style="color: #34D399; font-size: 1.2rem;"></i> <span style="font-weight: 600;">Safe, Hygienic Environment</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section">
+        <div class="container reveal text-center">
+            <h2>Our Dental <span class="text-blue">Services</span></h2>
+            <p style="margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">Comprehensive family dental care tailored to bring out your best, healthiest smile.</p>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-teeth"></i></div>
+                    <h3>Teeth Cleaning</h3>
+                    <p>Remove stubborn plaque, prevent cavities, and maintain healthy gums.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-tooth"></i></div>
+                    <h3>Root Canal Treatment</h3>
+                    <p>Save infected teeth with our quick, single-visit painless root canal process.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-screwdriver"></i></div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent, natural-looking replacements for missing teeth.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Teeth Whitening</h3>
+                    <p>Instantly brighten your smile by several shades in just one safe sitting.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-face-smile"></i></div>
+                    <h3>Braces & Aligners</h3>
+                    <p>Straighten crooked teeth with traditional braces or invisible aligners.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                    <h3>Tooth Extraction</h3>
+                    <p>Safe and completely numb extractions, including complex wisdom teeth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="container reveal">
+        <div class="offer-banner">
+            <h2>Free Dental Checkup For New Patients</h2>
+            <p style="font-size: 1.1rem; margin: 1rem 0 2rem; color: var(--blue-light);"><i class="fa-solid fa-clock"></i> Limited slots available this week. Don't wait!</p>
+            <a href="#booking" class="btn">Claim Free Checkup</a>
+        </div>
+    </section>
+
+    <!-- Doctor Credibility -->
+    <section class="section">
+        <div class="container reveal">
+            <div class="doc-profile">
+                <!-- Placeholder Image -->
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop" alt="Dr. Summit" class="doc-img">
+                <div>
+                    <h2 style="margin-bottom: 0.5rem;">Dr. Summit <span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">BDS, MDS</span></h2>
+                    <p style="color: var(--blue-primary); font-weight: 600; margin-bottom: 1rem;">Chief Dentist & Implantologist | 8+ Years Experience</p>
+                    <p style="font-style: italic; margin-bottom: 1rem;">"My philosophy is simple: provide safe, modern, and patient-first dental care. We treat every patient like family, ensuring your visit is entirely comfortable and anxiety-free."</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <span class="badge" style="background: var(--bg-white); border:none; box-shadow:none; padding:0;"><i class="fa-solid fa-certificate text-blue"></i> Certified Implant Specialist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section bg-gray text-center">
+        <div class="container reveal">
+            <h2>What Our <span class="text-blue">Patients Say</span></h2>
+            <div class="grid grid-3" style="margin-top: 3rem;">
+                <div class="card">
+                    <div style="color: var(--warning); margin-bottom: 15px; font-size: 1.2rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Very gentle and professional. I was terrified of getting a root canal, but Dr. Summit made it completely painless. Highly recommend!"</p>
+                    <h4 style="margin-top: 1.5rem; color: var(--text-main);">- Priya Sharma</h4>
+                </div>
+                <div class="card">
+                    <div style="color: var(--warning); margin-bottom: 15px; font-size: 1.2rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"The clinic is extremely clean and hygienic. Took my mother for dental implants and the entire process was smooth and well-explained."</p>
+                    <h4 style="margin-top: 1.5rem; color: var(--text-main);">- Rahul Deshmukh</h4>
+                </div>
+                <div class="card">
+                    <div style="color: var(--warning); margin-bottom: 15px; font-size: 1.2rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Got my teeth whitening and cleaning done here. Amazing results! The staff is very polite and there are no hidden charges."</p>
+                    <h4 style="margin-top: 1.5rem; color: var(--text-main);">- Amit K.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment & Location Section -->
+    <section id="booking" class="section">
+        <div class="container reveal">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2>Book Your Appointment <span class="text-blue">in 2 Minutes</span></h2>
+                <p style="font-weight: 600;">Fill the form or call us directly. We'll call you within 15 minutes to confirm.</p>
+                <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <a href="tel:+919876543210" class="btn btn-outline" style="max-width: 200px;"><i class="fa-solid fa-phone"></i> Call Clinic</a>
+                    <a href="https://wa.me/919876543210" class="btn btn-green" style="max-width: 200px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <!-- Contact Form -->
+                <div class="card" style="background: var(--bg-gray); border: none;">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Request an Appointment</h3>
+                    <form id="leadForm">
+                        <input type="text" class="form-control" required placeholder="Your Full Name">
+                        <input type="tel" class="form-control" required pattern="[0-9]{10}" placeholder="Phone Number (10 digits)">
+                        <select class="form-control" required>
+                            <option value="" disabled selected>Select Service Required</option>
+                            <option value="Free General Checkup">Free General Checkup</option>
+                            <option value="Tooth Pain / Root Canal">Tooth Pain / Root Canal</option>
+                            <option value="Teeth Cleaning">Teeth Cleaning</option>
+                            <option value="Implants / Missing Teeth">Implants / Missing Teeth</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button type="submit" class="btn" id="submitBtn" style="max-width: 100%; margin-top: 10px;">Book Appointment</button>
+                        <p id="formFeedback" style="display: none; color: var(--success); font-weight: 600; margin-top: 15px; text-align: center;"><i class="fa-solid fa-check-circle"></i> Request sent! Our reception will call you shortly.</p>
+                    </form>
+                </div>
+
+                <!-- Location Info -->
+                <div>
+                    <div class="card" style="margin-bottom: 1.5rem; border: none; box-shadow: none; padding: 0;">
+                        <h3 style="margin-bottom: 1rem;">Clinic Location</h3>
+                        <p style="margin-bottom: 0.8rem; display: flex; gap: 10px;"><i class="fa-solid fa-location-dot text-blue" style="margin-top: 5px;"></i> 88, Katol Road, KT Nagar, next to ICICI Bank, Nagpur, Maharashtra 440013</p>
+                        <p style="margin-bottom: 0.8rem; display: flex; gap: 10px;"><i class="fa-solid fa-phone text-blue" style="margin-top: 5px;"></i> <a href="tel:+919876543210" style="color: var(--text-main); text-decoration: none; font-weight: 600;">+91 98765 43210</a></p>
+                        <p style="margin-bottom: 1.5rem; display: flex; gap: 10px;"><i class="fa-solid fa-clock text-blue" style="margin-top: 5px;"></i> Mon - Sat: 10:00 AM - 8:30 PM <br> Sun: By Appointment Only</p>
+                        <a href="https://maps.google.com/?q=88,+Katol+Road,+KT+Nagar,+Nagpur" target="_blank" class="btn btn-outline" style="max-width: 100%;"><i class="fa-solid fa-map"></i> Get Directions</a>
+                    </div>
+                    
+                    <div class="map-wrapper">
+                        <!-- Nagpur Location Embed -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.4030602950284!2d79.04796531093763!3d21.176141580429057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c1b05f6ce90f%3A0xf3ab264f79382cb8!2sDr.%20Summit&#39;s%20Family%20Dental%20Clinic%20%26%20Implant%20Center!5e0!3m2!1sen!2sin!4v1776497127536!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-dark); color: white; padding: 3rem 0 2rem; text-align: center;">
+        <div class="container">
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;"><i class="fa-solid fa-tooth text-blue"></i> Dr. Summit's Dental Clinic</h3>
+            <p style="color: #94A3B8; font-size: 0.95rem; max-width: 400px; margin: 0 auto;">Providing premium, pain-free family dental care to the Nagpur community.</p>
+            <div style="margin: 1.5rem 0; font-size: 1.5rem; display: flex; justify-content: center; gap: 1.5rem;">
+                <a href="#" style="color: white; transition: 0.3s;"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" style="color: white; transition: 0.3s;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/919876543210" style="color: white; transition: 0.3s;"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <div style="border-top: 1px solid #334155; margin-top: 2rem; padding-top: 1.5rem; color: #64748B; font-size: 0.85rem;">
+                &copy; 2026 Dr. Summit's Family Dental Clinic & Implant Center. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919876543210" class="float-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <!-- Mobile Sticky Footer CTA -->
+    <div class="mobile-bar">
+        <a href="tel:+919876543210" class="btn btn-outline" style="background: var(--bg-white);"><i class="fa-solid fa-phone"></i> Call</a>
+        <a href="#booking" class="btn"><i class="fa-solid fa-calendar-check"></i> Book</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form Submission UX
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const feedback = document.getElementById('formFeedback');
+            
+            // Visual feedback state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.style.opacity = '0.8';
+            
+            // Simulate form processing
+            setTimeout(() => {
+                btn.style.display = 'none';
+                feedback.style.display = 'block';
+                this.reset();
+                
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    btn.style.display = 'inline-flex';
+                    btn.innerHTML = 'Book Appointment';
+                    btn.style.opacity = '1';
+                    feedback.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
